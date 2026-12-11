@@ -275,7 +275,7 @@
         </nav>
       </div>
       <p class="intro">
-        上海科技大学信息科学与技术学院电子科学与技术专业硕士一年级在读，本科毕业于上海大学微电子学院。研究方向为 AI 芯片设计与计算机体系结构，目前主要针对未开源硬件 RTL 的稀疏矩阵乘法加速器 <em>Spada</em>（ASPLOS '23）开展 SpinalHDL 硬件复现、BF16 数据通路重构、Verilator 仿真及综合分析，同时有 FPGA 综合调试与 RISC-V 原型开发经历。
+        上海科技大学信息科学与技术学院电子科学与技术专业硕士一年级在读，本科毕业于上海大学微电子学院。研究方向为 AI 芯片设计与计算机体系结构，目前主要针对未开源硬件 RTL 的稀疏矩阵乘法加速器 <em>Spada</em>（ASPLOS '23）开展全系统 SpinalHDL 复现、BF16 数据通路重构、Verilator 周期精确仿真与 28nm 综合评估，同时有 FPGA 综合调试与 RISC-V 原型开发经历。
       </p>
       <div class="contact">
         <span>邮箱：<a href="mailto:zhangdian2026@shanghaitech.edu.cn">zhangdian2026@shanghaitech.edu.cn</a></span>
@@ -352,43 +352,33 @@
       <div class="proj-list">
         <div class="proj-item">
           <div class="proj-title">
-            <strong>SPADA BF16 稀疏矩阵乘法加速器 RTL</strong>
-            <span class="proj-stack">SpinalHDL / Verilog / Verilator / Synopsys DC</span>
+            <strong>SPADA FP64 全系统硬件 RTL（Wave 8）</strong>
+            <span class="proj-stack">SpinalHDL / HardFloat / Verilator / 28nm 综合</span>
           </div>
           <p>
-            ASPLOS '23 论文 <em>Spada</em> 官方仅公开了软件模拟器，未开源硬件 RTL。本项目独立复现了其核心硬件单元 MPE（<code>BFetcher</code>、<code>PairSortArray</code>、<code>MultiplyLane</code>、<code>PQueue</code>、<code>GroupThreshold</code>、<code>BitonicNetwork</code>、<code>FlexibleReductionTree</code>）和 APE（<code>ComparatorTree</code>、<code>Accumulator</code>）的 RTL，并将原论文的 FP64 算术通路改为 BF16。仓库内含 SpinalHDL 源码、Verilator 测试台、导出的 13 份可综合 Verilog 及 OSU 45nm DC 综合与报告解析脚本。
+            ASPLOS '23 论文 <em>Spada</em> 官方仅公开了软件模拟器，未开源硬件 RTL。本仓库独立复现了包含 <code>SpadaTop</code>、<code>GlobalCache</code>（1.5 MiB / 4-MSHR 非阻塞缓存）、<code>SwizzleCrossbar</code> 与 <code>BandPartitioner</code> / <code>WindowAdapter</code> 自适应调度器的完整可综合全系统硬件 RTL（IEEE-754 FP64 精度）。在 16 通道 HBM（128 GB/s @ 1 GHz）配置下，7 个 SuiteSparse 矩阵全数完成 64-bit 逐项乘积零误差验证，实测几何平均 <strong>10.49 GFLOPS</strong>（达原论文 Fig.10 的 <strong>116.1%</strong>）；28nm 1 GHz 综合全部 20 个模块时序收敛，全芯片总面积 <code>18.24 mm²</code>、功耗 <code>3.01 W</code>。
           </p>
           <div class="proj-links">
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/src/main/scala/spada" target="_blank" rel="noopener">SpinalHDL 源码与测试台</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/generated_verilog" target="_blank" rel="noopener">生成 Verilog</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/scripts" target="_blank" rel="noopener">DC 综合与解析脚本</a>
+            <a href="https://github.com/SolirG/spada-fp64-rtl" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a href="https://github.com/SolirG/spada-fp64-rtl/tree/main/src/main/scala/spada" target="_blank" rel="noopener">SpinalHDL 源码</a>
+            <a href="https://github.com/SolirG/spada-fp64-rtl/tree/main/verilator_fast_harness" target="_blank" rel="noopener">Verilator 测试台</a>
+            <a href="https://github.com/SolirG/spada-fp64-rtl/tree/main/results" target="_blank" rel="noopener">7 矩阵与 28nm 汇总数据</a>
           </div>
         </div>
 
         <div class="proj-item">
           <div class="proj-title">
-            <strong>SPADA FP64 顶层框架 RTL</strong>
-            <span class="proj-stack">SpinalHDL / Scala</span>
+            <strong>SPADA BF16 稀疏矩阵加速器 RTL（Wave 8）</strong>
+            <span class="proj-stack">SpinalHDL / BF16 / Compact-32b / Verilator</span>
           </div>
           <p>
-            未开源的 <em>Spada</em> 硬件架构全系统顶层复现探索代码，包含 <code>SpadaTop</code>、<code>GlobalCache</code>、<code>SwizzleCrossbar</code>、<code>TaggedPortMux</code>、<code>TaskManager</code>、<code>WindowAdapter</code>、<code>CsrFinalizer</code> 等顶层互联与任务调度 RTL，以及小型稀疏矩阵（<code>.mtx</code>）测试算例。
+            在复现未开源 <em>Spada</em> 全系统硬件框架的基础上，将原论文 FP64 算术单元替换为自研 3 级流水 BF16 浮点乘加与规格化通路（<code>Bf16Arithmetic</code> / <code>Bf16ArithmeticOptimized</code>），并引入 Compact-32b（Option A）紧凑编码压缩 CSR 与索引位宽、降低 HBM 访存开销。7 个 SuiteSparse 矩阵全数完成单乘积项零误差对比验证，实测几何平均 <strong>13.92 GFLOPS</strong>（达原论文 FP64 基准的 <strong>154.0%</strong>），仓库附带高速 C++ Verilator 驱动及自动化精度校验脚本。
           </p>
           <div class="proj-links">
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference/src/main/scala/spada" target="_blank" rel="noopener">顶层 RTL 源码</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference/workloads" target="_blank" rel="noopener">测试算例</a>
-          </div>
-        </div>
-
-        <div class="proj-item">
-          <div class="proj-title">
-            <strong>SpinalHDL 仿真实验代码</strong>
-            <span class="proj-stack">SpinalHDL / Scala</span>
-          </div>
-          <p>
-            硬件描述语言基础仿真实验代码，包含位宽匹配、类型转换及有符号数边界测试。
-          </p>
-          <div class="proj-links">
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spinalhdl-labs/src/main/scala/lab" target="_blank" rel="noopener">实验源码</a>
+            <a href="https://github.com/SolirG/spada-bf16-rtl" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a href="https://github.com/SolirG/spada-bf16-rtl/tree/main/src/main/scala/spada" target="_blank" rel="noopener">SpinalHDL 源码</a>
+            <a href="https://github.com/SolirG/spada-bf16-rtl/tree/main/verilator_fast_harness" target="_blank" rel="noopener">Verilator 批量测试与校验脚本</a>
+            <a href="https://github.com/SolirG/spada-bf16-rtl/tree/main/results" target="_blank" rel="noopener">7 矩阵仿真汇总</a>
           </div>
         </div>
       </div>

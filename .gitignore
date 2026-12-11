@@ -1,0 +1,19 @@
+# Build & IDE caches
+.bloop/
+.metals/
+.bsp/
+.scala-build/
+.vscode/
+.idea/
+target/
+project/target/
+project/project/
+simWorkspace/
+simWorkspace*/
+*.vcd
+*.fst
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

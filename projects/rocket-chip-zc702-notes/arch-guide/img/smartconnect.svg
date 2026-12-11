@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<rect width="1500" height="1000" fill="#ffffff"/>
+<text x="40.0" y="46.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="25.0" fill="#0f172a" text-anchor="start" font-weight="500">AXI SmartConnect  交换中心模型</text>
+<text x="40.0" y="74.0" font-family="Consolas, Courier New, monospace" font-size="13.0" fill="#475569" text-anchor="start" font-weight="400">Xilinx FPGA 互连枢纽 · 所有 AXI 设备经此转发</text>
+<text x="1460.0" y="46.0" font-family="Consolas, Courier New, monospace" font-size="12.0" fill="#94a3b8" text-anchor="end" font-weight="400">Vivado Block Design 中的一个 IP</text>
+<text x="1460.0" y="68.0" font-family="Consolas, Courier New, monospace" font-size="12.0" fill="#94a3b8" text-anchor="end" font-weight="400">地址路由表 = Address Editor</text>
+<rect x="40.0" y="120.0" width="300.0" height="700.0" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="60.0" y="150.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15.0" fill="#042C53" text-anchor="start" font-weight="500">S 侧  发起请求的设备</text>
+<text x="60.0" y="172.0" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#94a3b8" text-anchor="start" font-weight="400">Slave ports</text>
+<rect x="60.0" y="198.0" width="260.0" height="72.0" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.9"/>
+<text x="78.0" y="226.0" font-family="Consolas, Courier New, monospace" font-size="13.0" fill="#042C53" text-anchor="start" font-weight="500">PS  M_AXI_GP0</text>
+<text x="78.0" y="250.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">PetaLinux 发起</text>
+<text x="300.0" y="226.0" font-family="Consolas, Courier New, monospace" font-size="12.0" fill="#185FA5" text-anchor="end" font-weight="500">S00</text>
+<line x1="322.0" y1="234.0" x2="554.0" y2="234.0" stroke="#185FA5" stroke-width="1.6"/><polygon points="560.0,234.0 550.7,238.2 550.7,229.8" fill="#185FA5"/>
+<rect x="60.0" y="294.0" width="260.0" height="72.0" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.9"/>
+<text x="78.0" y="322.0" font-family="Consolas, Courier New, monospace" font-size="13.0" fill="#4A1B0C" text-anchor="start" font-weight="500">Rocket  mem_axi4</text>
+<text x="78.0" y="346.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">取指 / 访存</text>
+<text x="300.0" y="322.0" font-family="Consolas, Courier New, monospace" font-size="12.0" fill="#993C1D" text-anchor="end" font-weight="500">S01</text>
+<line x1="322.0" y1="330.0" x2="554.0" y2="330.0" stroke="#993C1D" stroke-width="1.6"/><polygon points="560.0,330.0 550.7,334.2 550.7,325.8" fill="#993C1D"/>
+<rect x="60.0" y="390.0" width="260.0" height="72.0" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.9"/>
+<text x="78.0" y="418.0" font-family="Consolas, Courier New, monospace" font-size="13.0" fill="#4A1B0C" text-anchor="start" font-weight="500">Rocket  mmio_axi4</text>
+<text x="78.0" y="442.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">访问外设</text>
+<text x="300.0" y="418.0" font-family="Consolas, Courier New, monospace" font-size="12.0" fill="#993C1D" text-anchor="end" font-weight="500">S02</text>
+<line x1="322.0" y1="426.0" x2="554.0" y2="426.0" stroke="#993C1D" stroke-width="1.6"/><polygon points="560.0,426.0 550.7,430.2 550.7,421.8" fill="#993C1D"/>
+<rect x="60.0" y="510.0" width="260.0" height="84.0" rx="8" fill="#FFF8F5" stroke="#993C1D" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="78.0" y="536.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.0" fill="#4A1B0C" text-anchor="start" font-weight="500">注意：Rocket 的 2 个主口</text>
+<text x="78.0" y="558.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.0" fill="#4A1B0C" text-anchor="start" font-weight="500">都挂在这一侧</text>
+<text x="78.0" y="578.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.0" fill="#475569" text-anchor="start" font-weight="400">因为它们都「发起请求」</text>
+<rect x="560.0" y="160.0" width="380.0" height="620.0" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="750.0" y="194.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19.0" fill="#26215C" text-anchor="middle" font-weight="500">AXI SmartConnect</text>
+<text x="750.0" y="218.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.0" fill="#534AB7" text-anchor="middle" font-weight="400">交换中心</text>
+<line x1="568.0" y1="230.0" x2="932.0" y2="230.0" stroke="#CECBF6" stroke-width="1.4"/>
+<line x1="568.0" y1="238.0" x2="932.0" y2="238.0" stroke="#CECBF6" stroke-width="1.4"/>
+<rect x="590.0" y="256.0" width="320.0" height="80.0" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+<text x="612.0" y="288.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14.0" fill="#26215C" text-anchor="start" font-weight="500">地址译码</text>
+<text x="612.0" y="314.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">查路由表决定转发给谁</text>
+<rect x="590.0" y="356.0" width="320.0" height="80.0" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+<text x="612.0" y="388.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14.0" fill="#26215C" text-anchor="start" font-weight="500">仲裁</text>
+<text x="612.0" y="414.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">多个请求排队</text>
+<rect x="590.0" y="456.0" width="320.0" height="80.0" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+<text x="612.0" y="488.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14.0" fill="#26215C" text-anchor="start" font-weight="500">位宽转换</text>
+<text x="612.0" y="514.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">64b ↔ 32b 自动拆拼</text>
+<rect x="590.0" y="556.0" width="320.0" height="80.0" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+<text x="612.0" y="588.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14.0" fill="#26215C" text-anchor="start" font-weight="500">协议适配</text>
+<text x="612.0" y="614.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">AXI4 ↔ AXI4-Lite</text>
+<rect x="590.0" y="660.0" width="320.0" height="62.0" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.9"/>
+<text x="612.0" y="686.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.5" fill="#412402" text-anchor="start" font-weight="500">路由表 = Address Editor</text>
+<text x="612.0" y="708.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.5" fill="#854F0B" text-anchor="start" font-weight="400">配错 → 返回 SLVERR</text>
+<rect x="1160.0" y="120.0" width="300.0" height="700.0" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="1180.0" y="150.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15.0" fill="#04342C" text-anchor="start" font-weight="500">M 侧  被访问的设备</text>
+<text x="1180.0" y="172.0" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#94a3b8" text-anchor="start" font-weight="400">Master ports</text>
+<rect x="1180.0" y="198.0" width="260.0" height="72.0" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.9"/>
+<text x="1198.0" y="226.0" font-family="Consolas, Courier New, monospace" font-size="13.0" fill="#04342C" text-anchor="start" font-weight="500">DDR 控制器</text>
+<text x="1198.0" y="250.0" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">0x8000_0000 + 256MB</text>
+<text x="1420.0" y="226.0" font-family="Consolas, Courier New, monospace" font-size="12.0" fill="#0F6E56" text-anchor="end" font-weight="500">M00</text>
+<line x1="940.0" y1="234.0" x2="1172.0" y2="234.0" stroke="#0F6E56" stroke-width="1.6"/><polygon points="1178.0,234.0 1168.7,238.2 1168.7,229.8" fill="#0F6E56"/>
+<rect x="1180.0" y="294.0" width="260.0" height="72.0" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.9"/>
+<text x="1198.0" y="322.0" font-family="Consolas, Courier New, monospace" font-size="13.0" fill="#04342C" text-anchor="start" font-weight="500">AXI UART</text>
+<text x="1198.0" y="346.0" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">0x6000_0000 区</text>
+<text x="1420.0" y="322.0" font-family="Consolas, Courier New, monospace" font-size="12.0" fill="#0F6E56" text-anchor="end" font-weight="500">M01</text>
+<line x1="940.0" y1="330.0" x2="1172.0" y2="330.0" stroke="#0F6E56" stroke-width="1.6"/><polygon points="1178.0,330.0 1168.7,334.2 1168.7,325.8" fill="#0F6E56"/>
+<rect x="1180.0" y="390.0" width="260.0" height="72.0" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.9"/>
+<text x="1198.0" y="418.0" font-family="Consolas, Courier New, monospace" font-size="13.0" fill="#4A1B0C" text-anchor="start" font-weight="500">Rocket 从口</text>
+<text x="1198.0" y="442.0" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">l2_frontend_bus_axi4</text>
+<text x="1420.0" y="418.0" font-family="Consolas, Courier New, monospace" font-size="12.0" fill="#993C1D" text-anchor="end" font-weight="500">M02</text>
+<line x1="940.0" y1="426.0" x2="1172.0" y2="426.0" stroke="#993C1D" stroke-width="1.6"/><polygon points="1178.0,426.0 1168.7,430.2 1168.7,421.8" fill="#993C1D"/>
+<rect x="1180.0" y="510.0" width="260.0" height="84.0" rx="8" fill="#FFF8F5" stroke="#993C1D" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="1198.0" y="536.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.0" fill="#4A1B0C" text-anchor="start" font-weight="500">注意：Rocket 的从口</text>
+<text x="1198.0" y="558.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.0" fill="#4A1B0C" text-anchor="start" font-weight="500">反而挂在这一侧</text>
+<text x="1198.0" y="578.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11.0" fill="#475569" text-anchor="start" font-weight="400">因为它是「被访问」的一方</text>
+<rect x="40.0" y="856.0" width="1420.0" height="108.0" rx="10" fill="#FFFBF2" stroke="#854F0B" stroke-width="0.9"/>
+<text x="62.0" y="888.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14.0" fill="#412402" text-anchor="start" font-weight="500">最反直觉的一点</text>
+<text x="62.0" y="916.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.5" fill="#475569" text-anchor="start" font-weight="400">Rocket 的三个端口并不都在同一侧：mem_axi4 / mmio_axi4 挂 S 侧，l2_frontend_bus_axi4 挂 M 侧。</text>
+<text x="62.0" y="940.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12.5" fill="#475569" text-anchor="start" font-weight="400">判断依据只有一条 —— 看「谁发起请求」。发起方在 S 侧，被访问方在 M 侧。</text>
+</svg>

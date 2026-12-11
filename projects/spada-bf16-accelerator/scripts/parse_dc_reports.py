@@ -268,16 +268,8 @@ def parse_check_design(path: Path) -> Dict[str, Any]:
 
 
 def main() -> None:
-    reports_root = Path(
-        sys.argv[1]
-        if len(sys.argv) > 1
-        else r"D:\Paper\Spada\Spada_hardware\2026_11_3_code\asic_synthesis_45nm\reports"
-    )
-    out_json = Path(
-        sys.argv[2]
-        if len(sys.argv) > 2
-        else r"C:\Users\Administrator\.gemini\antigravity\brain\79a73398-afaf-4e84-9e52-468304cfd5f2\scratch\dc_45nm_results.json"
-    )
+    reports_root = Path(sys.argv[1] if len(sys.argv) > 1 else "./reports")
+    out_json = Path(sys.argv[2] if len(sys.argv) > 2 else "./dc_45nm_results.json")
     out_json.parent.mkdir(parents=True, exist_ok=True)
 
     runs: Dict[str, Dict[str, Any]] = {}

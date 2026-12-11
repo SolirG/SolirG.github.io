@@ -1,6 +1,6 @@
 # SPADA BF16 稀疏矩阵乘法加速器 RTL
 
-使用 SpinalHDL 实现的稀疏矩阵乘法加速器核心计算单元（MPE 与 APE），将原论文（ASPLOS '23 *Spada*）的 FP64 算术通路改写为 BF16，附 Verilator 测试台、生成的可综合 Verilog 以及 Synopsys DC 45nm 综合脚本。
+ASPLOS '23 论文 *Spada* 官方仅开源了软件模拟器（`spada-sim`），并未公开硬件 RTL。本项目基于论文架构独立复现其核心计算单元（MPE 与 APE）的 SpinalHDL 硬件实现，并将原 FP64 算术通路改写为 BF16，附 Verilator 测试台、生成的可综合 Verilog 以及 Synopsys DC 45nm 综合脚本。
 
 ## 目录结构
 

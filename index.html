@@ -275,7 +275,7 @@
         </nav>
       </div>
       <p class="intro">
-        上海科技大学信息科学与技术学院电子科学与技术专业硕士一年级在读，本科毕业于上海大学微电子学院。研究方向为 AI 芯片设计与计算机体系结构，目前主要在做稀疏矩阵乘法加速器（Spada）的 SpinalHDL RTL 实现、Verilator 仿真及综合分析，同时有 FPGA 综合调试与 RISC-V 原型开发经历。
+        上海科技大学信息科学与技术学院电子科学与技术专业硕士一年级在读，本科毕业于上海大学微电子学院。研究方向为 AI 芯片设计与计算机体系结构，目前主要针对未开源硬件 RTL 的稀疏矩阵乘法加速器 <em>Spada</em>（ASPLOS '23）开展 SpinalHDL 硬件复现、BF16 数据通路重构、Verilator 仿真及综合分析，同时有 FPGA 综合调试与 RISC-V 原型开发经历。
       </p>
       <div class="contact">
         <span>邮箱：<a href="mailto:zhangdian2026@shanghaitech.edu.cn">zhangdian2026@shanghaitech.edu.cn</a></span>
@@ -356,7 +356,7 @@
             <span class="proj-stack">SpinalHDL / Verilog / Verilator / Synopsys DC</span>
           </div>
           <p>
-            参照 ASPLOS '23 论文 <em>Spada</em> 用 SpinalHDL 编写核心单元 MPE（<code>BFetcher</code>、<code>PairSortArray</code>、<code>MultiplyLane</code>、<code>PQueue</code>、<code>GroupThreshold</code>、<code>BitonicNetwork</code>、<code>FlexibleReductionTree</code>）和 APE（<code>ComparatorTree</code>、<code>Accumulator</code>），将算术通路改为 BF16。仓库内含 Scala RTL、Verilator 测试台、导出的 13 份可综合 Verilog 及 OSU 45nm DC 综合与报告解析脚本。
+            ASPLOS '23 论文 <em>Spada</em> 官方仅公开了软件模拟器，未开源硬件 RTL。本项目独立复现了其核心硬件单元 MPE（<code>BFetcher</code>、<code>PairSortArray</code>、<code>MultiplyLane</code>、<code>PQueue</code>、<code>GroupThreshold</code>、<code>BitonicNetwork</code>、<code>FlexibleReductionTree</code>）和 APE（<code>ComparatorTree</code>、<code>Accumulator</code>）的 RTL，并将原论文的 FP64 算术通路改为 BF16。仓库内含 SpinalHDL 源码、Verilator 测试台、导出的 13 份可综合 Verilog 及 OSU 45nm DC 综合与报告解析脚本。
           </p>
           <div class="proj-links">
             <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/src/main/scala/spada" target="_blank" rel="noopener">SpinalHDL 源码与测试台</a>
@@ -371,7 +371,7 @@
             <span class="proj-stack">SpinalHDL / Scala</span>
           </div>
           <p>
-            包含 <code>SpadaTop</code>、<code>GlobalCache</code>、<code>SwizzleCrossbar</code>、<code>TaggedPortMux</code>、<code>TaskManager</code>、<code>WindowAdapter</code>、<code>CsrFinalizer</code> 等顶层互联与任务调度 RTL 代码，以及小型稀疏矩阵（<code>.mtx</code>）测试算例。
+            未开源的 <em>Spada</em> 硬件架构全系统顶层复现探索代码，包含 <code>SpadaTop</code>、<code>GlobalCache</code>、<code>SwizzleCrossbar</code>、<code>TaggedPortMux</code>、<code>TaskManager</code>、<code>WindowAdapter</code>、<code>CsrFinalizer</code> 等顶层互联与任务调度 RTL，以及小型稀疏矩阵（<code>.mtx</code>）测试算例。
           </p>
           <div class="proj-links">
             <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference/src/main/scala/spada" target="_blank" rel="noopener">顶层 RTL 源码</a>

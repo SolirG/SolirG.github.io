@@ -268,67 +268,20 @@
       <div class="header-top">
         <h1>张典 <span style="font-weight:400;color:var(--muted);font-size:20px;">Zhangdian</span></h1>
         <nav class="nav">
-          <a href="#projects">开源代码</a>
           <a href="#honors">竞赛与证书</a>
+          <a href="#projects">开源代码</a>
           <a href="#education">教育经历</a>
           <a href="https://github.com/SolirG" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>
       <p class="intro">
-        上海科技大学硕士一年级在读，本科毕业于上海大学。研究方向为 AI 芯片设计与计算机体系结构，目前主要在做稀疏矩阵乘法加速器（Spada）的 SpinalHDL RTL 实现、Verilator 仿真及综合分析，同时有 FPGA 综合调试与 RISC-V 原型开发经历。
+        上海科技大学信息科学与技术学院电子科学与技术专业硕士一年级在读，本科毕业于上海大学微电子学院。研究方向为 AI 芯片设计与计算机体系结构，目前主要在做稀疏矩阵乘法加速器（Spada）的 SpinalHDL RTL 实现、Verilator 仿真及综合分析，同时有 FPGA 综合调试与 RISC-V 原型开发经历。
       </p>
       <div class="contact">
         <span>邮箱：<a href="mailto:zhangdian2026@shanghaitech.edu.cn">zhangdian2026@shanghaitech.edu.cn</a></span>
         <span>GitHub：<a href="https://github.com/SolirG" target="_blank" rel="noopener">@SolirG</a></span>
       </div>
     </header>
-
-    <section id="projects">
-      <h2>开源代码</h2>
-      <div class="proj-list">
-        <div class="proj-item">
-          <div class="proj-title">
-            <strong>SPADA BF16 稀疏矩阵乘法加速器 RTL</strong>
-            <span class="proj-stack">SpinalHDL / Verilog / Verilator / Synopsys DC</span>
-          </div>
-          <p>
-            参照 ASPLOS '23 论文 <em>Spada</em> 用 SpinalHDL 编写核心单元 MPE（<code>BFetcher</code>、<code>PairSortArray</code>、<code>MultiplyLane</code>、<code>PQueue</code>、<code>GroupThreshold</code>、<code>BitonicNetwork</code>、<code>FlexibleReductionTree</code>）和 APE（<code>ComparatorTree</code>、<code>Accumulator</code>），将算术通路改为 BF16。仓库内含 Scala RTL、Verilator 测试台、导出的 13 份可综合 Verilog 及 OSU 45nm DC 综合与报告解析脚本。
-          </p>
-          <div class="proj-links">
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/src/main/scala/spada" target="_blank" rel="noopener">SpinalHDL 源码与测试台</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/generated_verilog" target="_blank" rel="noopener">生成 Verilog</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/scripts" target="_blank" rel="noopener">DC 综合与解析脚本</a>
-          </div>
-        </div>
-
-        <div class="proj-item">
-          <div class="proj-title">
-            <strong>SPADA FP64 顶层框架 RTL</strong>
-            <span class="proj-stack">SpinalHDL / Scala</span>
-          </div>
-          <p>
-            包含 <code>SpadaTop</code>、<code>GlobalCache</code>、<code>SwizzleCrossbar</code>、<code>TaggedPortMux</code>、<code>TaskManager</code>、<code>WindowAdapter</code>、<code>CsrFinalizer</code> 等顶层互联与任务调度 RTL 代码，以及小型稀疏矩阵（<code>.mtx</code>）测试算例。
-          </p>
-          <div class="proj-links">
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference/src/main/scala/spada" target="_blank" rel="noopener">顶层 RTL 源码</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference/workloads" target="_blank" rel="noopener">测试算例</a>
-          </div>
-        </div>
-
-        <div class="proj-item">
-          <div class="proj-title">
-            <strong>SpinalHDL 仿真实验代码</strong>
-            <span class="proj-stack">SpinalHDL / Scala</span>
-          </div>
-          <p>
-            硬件描述语言基础仿真实验代码，包含位宽匹配、类型转换及有符号数边界测试。
-          </p>
-          <div class="proj-links">
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spinalhdl-labs/src/main/scala/lab" target="_blank" rel="noopener">实验源码</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section id="honors">
       <h2>竞赛与荣誉</h2>
@@ -394,11 +347,58 @@
       </div>
     </section>
 
+    <section id="projects">
+      <h2>开源代码</h2>
+      <div class="proj-list">
+        <div class="proj-item">
+          <div class="proj-title">
+            <strong>SPADA BF16 稀疏矩阵乘法加速器 RTL</strong>
+            <span class="proj-stack">SpinalHDL / Verilog / Verilator / Synopsys DC</span>
+          </div>
+          <p>
+            参照 ASPLOS '23 论文 <em>Spada</em> 用 SpinalHDL 编写核心单元 MPE（<code>BFetcher</code>、<code>PairSortArray</code>、<code>MultiplyLane</code>、<code>PQueue</code>、<code>GroupThreshold</code>、<code>BitonicNetwork</code>、<code>FlexibleReductionTree</code>）和 APE（<code>ComparatorTree</code>、<code>Accumulator</code>），将算术通路改为 BF16。仓库内含 Scala RTL、Verilator 测试台、导出的 13 份可综合 Verilog 及 OSU 45nm DC 综合与报告解析脚本。
+          </p>
+          <div class="proj-links">
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/src/main/scala/spada" target="_blank" rel="noopener">SpinalHDL 源码与测试台</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/generated_verilog" target="_blank" rel="noopener">生成 Verilog</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/scripts" target="_blank" rel="noopener">DC 综合与解析脚本</a>
+          </div>
+        </div>
+
+        <div class="proj-item">
+          <div class="proj-title">
+            <strong>SPADA FP64 顶层框架 RTL</strong>
+            <span class="proj-stack">SpinalHDL / Scala</span>
+          </div>
+          <p>
+            包含 <code>SpadaTop</code>、<code>GlobalCache</code>、<code>SwizzleCrossbar</code>、<code>TaggedPortMux</code>、<code>TaskManager</code>、<code>WindowAdapter</code>、<code>CsrFinalizer</code> 等顶层互联与任务调度 RTL 代码，以及小型稀疏矩阵（<code>.mtx</code>）测试算例。
+          </p>
+          <div class="proj-links">
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference/src/main/scala/spada" target="_blank" rel="noopener">顶层 RTL 源码</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference/workloads" target="_blank" rel="noopener">测试算例</a>
+          </div>
+        </div>
+
+        <div class="proj-item">
+          <div class="proj-title">
+            <strong>SpinalHDL 仿真实验代码</strong>
+            <span class="proj-stack">SpinalHDL / Scala</span>
+          </div>
+          <p>
+            硬件描述语言基础仿真实验代码，包含位宽匹配、类型转换及有符号数边界测试。
+          </p>
+          <div class="proj-links">
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spinalhdl-labs/src/main/scala/lab" target="_blank" rel="noopener">实验源码</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="education">
       <h2>教育经历</h2>
       <ul class="edu">
-        <li><strong>2026.09 – 至今</strong>：上海科技大学（ShanghaiTech University），硕士研究生在读，AI 芯片与体系结构方向</li>
-        <li><strong>2022.09 – 2026.06</strong>：上海大学（Shanghai University），微电子科学与工程专业本科毕业</li>
+        <li><strong>2026.09 – 至今</strong>：上海科技大学（ShanghaiTech University），信息科学与技术学院，电子科学与技术专业硕士研究生在读</li>
+        <li><strong>2022.09 – 2026.06</strong>：上海大学（Shanghai University），微电子学院本科毕业</li>
       </ul>
     </section>
 

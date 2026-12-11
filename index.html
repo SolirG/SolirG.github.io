@@ -57,7 +57,6 @@
       padding: 36px 22px 64px;
     }
 
-    /* Header */
     .header {
       padding-bottom: 22px;
       border-bottom: 1px solid var(--line);
@@ -97,7 +96,6 @@
       margin: 0 8px;
     }
 
-    /* Sections */
     section { margin-top: 32px; }
     h2 {
       font-size: 18px;
@@ -108,7 +106,6 @@
     }
     p { margin: 0 0 10px; color: var(--sub); }
 
-    /* Projects */
     .proj-list {
       display: flex;
       flex-direction: column;
@@ -146,7 +143,6 @@
       flex-wrap: wrap;
     }
 
-    /* Honors */
     .honor-note {
       font-size: 13px;
       color: var(--muted);
@@ -206,7 +202,6 @@
       color: var(--muted);
     }
 
-    /* Education */
     ul.edu {
       margin: 0;
       padding-left: 18px;
@@ -222,7 +217,6 @@
       color: var(--muted);
     }
 
-    /* Modal */
     .modal {
       display: none;
       position: fixed;
@@ -274,14 +268,14 @@
       <div class="header-top">
         <h1>张典 <span style="font-weight:400;color:var(--muted);font-size:20px;">Zhangdian</span></h1>
         <nav class="nav">
-          <a href="#projects">项目与笔记</a>
+          <a href="#projects">开源代码</a>
           <a href="#honors">竞赛与证书</a>
           <a href="#education">教育经历</a>
           <a href="https://github.com/SolirG" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>
       <p class="intro">
-        上海科技大学硕士一年级在读，本科毕业于上海大学。研究方向为 AI 芯片设计与计算机体系结构，目前主要在做稀疏矩阵乘法加速器（Spada）的 RTL 实现、Verilator 仿真及综合分析，平时也用 SpinalHDL 和 Chisel 写硬件生成器与 RISC-V 原型。
+        上海科技大学硕士一年级在读，本科毕业于上海大学。研究方向为 AI 芯片设计与计算机体系结构，目前主要在做稀疏矩阵乘法加速器（Spada）的 SpinalHDL RTL 实现、Verilator 仿真及综合分析，同时有 FPGA 综合调试与 RISC-V 原型开发经历。
       </p>
       <div class="contact">
         <span>邮箱：<a href="mailto:zhangdian2026@shanghaitech.edu.cn">zhangdian2026@shanghaitech.edu.cn</a></span>
@@ -290,61 +284,47 @@
     </header>
 
     <section id="projects">
-      <h2>项目与笔记</h2>
+      <h2>开源代码</h2>
       <div class="proj-list">
         <div class="proj-item">
           <div class="proj-title">
-            <strong>SPADA BF16 稀疏矩阵加速器 RTL 与 45nm 综合评估</strong>
-            <span class="proj-stack">SpinalHDL / Verilator / Synopsys DC (FreePDK45)</span>
+            <strong>SPADA BF16 稀疏矩阵乘法加速器 RTL</strong>
+            <span class="proj-stack">SpinalHDL / Verilog / Verilator / Synopsys DC</span>
           </div>
           <p>
-            参照 ASPLOS '23 论文 <em>Spada</em>，用 SpinalHDL 重写核心单元 MPE（<code>BFetcher</code>、<code>PairSortArray</code>、<code>MultiplyLane</code>、<code>PQueue</code>、<code>GroupThreshold</code>、<code>BitonicNetwork</code>、<code>FlexibleReductionTree</code>）和 APE（<code>ComparatorTree</code>、<code>Accumulator</code>），将原论文的 FP64 算术通路改为 BF16。完成了 5 套 Verilator 测试台（共 2,200 余次比对无误），并导出 13 份 Verilog 在 OSU 45nm 库下完成 500 MHz / 1000 MHz 综合对比，定位了 <code>BitonicNetwork</code> 纯组合链路与 <code>FlexibleReductionTree</code> 旁路寄存器的时序和面积开销。
+            参照 ASPLOS '23 论文 <em>Spada</em> 用 SpinalHDL 编写核心单元 MPE（<code>BFetcher</code>、<code>PairSortArray</code>、<code>MultiplyLane</code>、<code>PQueue</code>、<code>GroupThreshold</code>、<code>BitonicNetwork</code>、<code>FlexibleReductionTree</code>）和 APE（<code>ComparatorTree</code>、<code>Accumulator</code>），将算术通路改为 BF16。仓库内含 Scala RTL、Verilator 测试台、导出的 13 份可综合 Verilog 及 OSU 45nm DC 综合与报告解析脚本。
           </p>
           <div class="proj-links">
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator" target="_blank" rel="noopener">源码与 Verilog</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/spada-bf16-accelerator/reports/SPADA_MPE_APE_Verilator%E4%BB%BF%E7%9C%9F%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">仿真测试报告</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/spada-bf16-accelerator/reports/SPADA_MPE_APE_45nm_DC%E7%BB%BC%E5%90%88%E4%B8%8E%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">45nm 综合对比报告</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/src/main/scala/spada" target="_blank" rel="noopener">SpinalHDL 源码与测试台</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/generated_verilog" target="_blank" rel="noopener">生成 Verilog</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator/scripts" target="_blank" rel="noopener">DC 综合与解析脚本</a>
           </div>
         </div>
 
         <div class="proj-item">
           <div class="proj-title">
-            <strong>SPADA FP64 顶层框架探索与论文精读笔记</strong>
-            <span class="proj-stack">SpinalHDL / Architecture Notes</span>
-          </div>
-          <p>
-            围绕 <code>SpadaTop</code>、<code>GlobalCache</code>、<code>SwizzleCrossbar</code>、<code>TaskManager</code> 与 <code>CsrFinalizer</code> 搭建了全系统顶层互联与调度框架，并附一份完整的 <em>Spada</em>（ASPLOS '23）中文逐段精读与术语注释笔记。
-          </p>
-          <div class="proj-links">
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference-and-notes" target="_blank" rel="noopener">顶层代码与算例</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/spada-fp64-reference-and-notes/notes/Spada_%E5%85%A8%E6%96%87%E7%B2%BE%E8%AF%BB_%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91%E4%B8%8E%E6%B3%A8%E9%87%8A.md" target="_blank" rel="noopener">论文精读笔记</a>
-          </div>
-        </div>
-
-        <div class="proj-item">
-          <div class="proj-title">
-            <strong>RISC-V Rocket-Chip 源码梳理与架构图解</strong>
-            <span class="proj-stack">Chisel / Diplomacy / ZC702 FPGA</span>
-          </div>
-          <p>
-            基于 <code>chipsalliance/rocket-chip</code> 源码整理的目录结构、<code>RocketTile</code>/<code>Frontend</code>/<code>RocketCore</code> 流水线连接及 Diplomacy 协商流程笔记，带一份可缩放查看信号细节的矢量架构图解页面。
-          </p>
-          <div class="proj-links">
-            <a href="./projects/rocket-chip-zc702-notes/arch-guide/rocket_arch_guide.html" target="_blank" rel="noopener">查看架构图解网页</a>
-            <a href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/rocket-chip-zc702-notes/rocket-chip-repo-notes.md" target="_blank" rel="noopener">源码结构笔记</a>
-          </div>
-        </div>
-
-        <div class="proj-item">
-          <div class="proj-title">
-            <strong>SpinalHDL 语法与流水线基础实验</strong>
+            <strong>SPADA FP64 顶层框架 RTL</strong>
             <span class="proj-stack">SpinalHDL / Scala</span>
           </div>
           <p>
-            学习 SpinalHDL 期间整理的仿真小实验和入门讲义（Lab00–Lab16），包括位宽转换、有符号数比较、状态机和 <code>Stream</code> 反压握手等。
+            包含 <code>SpadaTop</code>、<code>GlobalCache</code>、<code>SwizzleCrossbar</code>、<code>TaggedPortMux</code>、<code>TaskManager</code>、<code>WindowAdapter</code>、<code>CsrFinalizer</code> 等顶层互联与任务调度 RTL 代码，以及小型稀疏矩阵（<code>.mtx</code>）测试算例。
           </p>
           <div class="proj-links">
-            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spinalhdl-labs" target="_blank" rel="noopener">代码与笔记目录</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference/src/main/scala/spada" target="_blank" rel="noopener">顶层 RTL 源码</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference/workloads" target="_blank" rel="noopener">测试算例</a>
+          </div>
+        </div>
+
+        <div class="proj-item">
+          <div class="proj-title">
+            <strong>SpinalHDL 仿真实验代码</strong>
+            <span class="proj-stack">SpinalHDL / Scala</span>
+          </div>
+          <p>
+            硬件描述语言基础仿真实验代码，包含位宽匹配、类型转换及有符号数边界测试。
+          </p>
+          <div class="proj-links">
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spinalhdl-labs/src/main/scala/lab" target="_blank" rel="noopener">实验源码</a>
           </div>
         </div>
       </div>
@@ -352,7 +332,7 @@
 
     <section id="honors">
       <h2>竞赛与荣誉</h2>
-      <p class="honor-note">点击证书图片可放大查看编号；为保护隐私，照片中的队友、指导老师姓名及二维码已作模糊处理。</p>
+      <p class="honor-note">点击证书图片可放大查看编号；照片中的队友、指导老师姓名及二维码已作模糊处理。</p>
       <div class="cert-grid">
         <div class="cert-card">
           <div class="cert-thumb" data-title="第七届全国大学生嵌入式芯片与系统设计竞赛 全国二等奖" data-src="./assets/certs/cert-embedded-2024-national-2nd.jpg">

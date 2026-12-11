@@ -26,8 +26,8 @@
 里面按步骤放了六个小程序，对象名是 `Step1` 到 `Step6`，**每段都自带 `object`，可以单独跑**。
 
 ```bash
-cd /d "D:\Paper\Spada\Spada_hardware\Codex\Scala_study"
-D:\DevTools\sbt\sbt.cmd "runMain lab01.Step1"
+cd /d "."
+sbt "runMain lab01.Step1"
 ```
 
 改数字就是跑第二步：`runMain lab01.Step2`。六个步骤可以同时留在文件里，互不影响。

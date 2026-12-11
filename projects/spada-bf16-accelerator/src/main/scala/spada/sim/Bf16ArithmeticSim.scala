@@ -144,7 +144,8 @@ object Bf16ArithmeticSim extends App {                                          
       println(f"[$name] 通过全部 $recvCount%d 组定向边界 + 随机反压流水线逐比特验证（总计耗时 $cycle%d 拍）") // 打印通过总结
     }                                                                           // 结束 doSim 会话
 
-    val rawVcd = Paths.get("D:/DevEnvironments/spada/simWorkspace", name, "wave", "wave.vcd") // 定位 Verilator 导出的全信号原始波形
+    val ws = sys.env.getOrElse("SPINALSIM_WORKSPACE", "simWorkspace")
+    val rawVcd = Paths.get(ws, name, "wave", "wave.vcd") // 定位 Verilator 导出的全信号原始波形
     if (Files.exists(rawVcd)) {                                                 // 若波形文件已生成
       val localVcd = waveDir.resolve(s"$name.vcd")                              // 目标路径：项目根目录 waveforms/<模块名>.vcd
       Files.copy(rawVcd, localVcd, StandardCopyOption.REPLACE_EXISTING)         // 原样拷贝包含全部 80+ 根内部信号的完整 VCD

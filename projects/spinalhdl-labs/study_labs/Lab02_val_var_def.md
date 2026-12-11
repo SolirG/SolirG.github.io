@@ -24,8 +24,8 @@
 文件：`src\main\scala\lab02\Lab02.scala`。里面六个独立程序，对象叫 `Step1` 到 `Step6`。
 
 ```bash
-cd /d "D:\Paper\Spada\Spada_hardware\Codex\Scala_study"
-D:\DevTools\sbt\sbt.cmd "runMain lab02.Step1"
+cd /d "."
+sbt "runMain lab02.Step1"
 ```
 
 换数字就是跑别的步骤。

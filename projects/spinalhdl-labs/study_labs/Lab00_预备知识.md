@@ -203,7 +203,7 @@ c.width                 // 取 c 里面的 width
 
 先说文件放哪。
 
-VS Code 左侧展开到 `src/main/scala/`，在它下面建一个文件夹叫 `lab00`，再在里面建文件 `Lab00.scala`。完整路径是 `D:\Paper\Spada\Spada_hardware\Codex\Scala_study\src\main\scala\lab00\Lab00.scala`。
+VS Code 左侧展开到 `src/main/scala/`，在它下面建一个文件夹叫 `lab00`，再在里面建文件 `Lab00.scala`。完整路径是 `.\src\main\scala\lab00\Lab00.scala`。
 
 文件夹名跟 `package` 后面那个词保持一致，这是 Scala 的惯例。不一致也能编译，但编辑器容易搞不清这个文件属于哪个工程，右下角会显示 `No target`。
 
@@ -212,8 +212,8 @@ VS Code 左侧展开到 `src/main/scala/`，在它下面建一个文件夹叫 `l
 在项目根目录打开终端：
 
 ```bash
-cd /d "D:\Paper\Spada\Spada_hardware\Codex\Scala_study"
-D:\DevTools\sbt\sbt.cmd "runMain lab00.Lab00"
+cd /d "."
+sbt "runMain lab00.Lab00"
 ```
 
 `runMain` 后面写的是"包名.对象名"。Lab00 的包是 `lab00`，对象叫 `Lab00`，所以是 `lab00.Lab00`。

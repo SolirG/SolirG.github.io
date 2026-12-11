@@ -75,8 +75,8 @@
 文件：`src\main\scala\lab04\Lab04.scala`，六个步骤，对象叫 `Step1` 到 `Step6`。
 
 ```bash
-cd /d "D:\Paper\Spada\Spada_hardware\Codex\Scala_study"
-D:\DevTools\sbt\sbt.cmd "runMain lab04.Step1"
+cd /d "."
+sbt "runMain lab04.Step1"
 ```
 
 ## 先分清：表达式和语句

@@ -23,7 +23,7 @@
 | `Step4` | 三个文件的关键行一起打印 |
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab14.Step1"
+sbt "runMain lab14.Step1"
 ```
 
 ## 第 1 步：把一组信号绑在一起
@@ -288,7 +288,7 @@ sum = _zz_sum + _zz_sum_5
 **为什么要做这个**：Bundle 和 Vec 在 Verilog 里**都会消失**，只剩 `i_data`、`din_0` 这种拼出来的名字。这一步让你确认它们到底变成了什么，以及加法树的层级结构。
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab14.Step4"
+sbt "runMain lab14.Step4"
 ```
 
 输出：

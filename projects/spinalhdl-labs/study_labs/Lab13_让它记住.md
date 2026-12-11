@@ -24,13 +24,13 @@
 | `Step4` | 仿真，看计数器真的在加 | **是** |
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab13.Step1"
+sbt "runMain lab13.Step1"
 ```
 
 `Step4` 需要 Verilator + GCC + Make。工程的 `build.sbt` 已经把工具链路径注入 `sbt runMain` 拉起的 JVM，**直接运行即可，不需要先执行 `activate.ps1`**。
 
 ```text
-D:\DevTools\sbt\sbt.cmd "runMain lab13.Step4"
+sbt "runMain lab13.Step4"
 ```
 
 如果点击 CodeLens 的 `run` 仍报 `CreateProcess error=2`，说明它走的是 Bloop 进程，没有继承这个环境；改用上面的命令，或 VS Code 的 `Tasks: Run Task` → `SPADA: Lab13 Step4 仿真`。

@@ -92,7 +92,7 @@
 文件：`src\main\scala\lab07\Lab07.scala`，对象 `Step1` 到 `Step8`。
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab07.Step1"
+sbt "runMain lab07.Step1"
 ```
 
 第四步会故意抛异常，那是设计好的，不是环境坏了。

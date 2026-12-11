@@ -24,7 +24,7 @@ Lab10 用的全是 `UInt`（无符号）。这一课补上另一半：`SInt`（�
 | `Step4` | `ByteSwap.v` | 切片 + 拼接做字节交换 |
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab11.Step1"
+sbt "runMain lab11.Step1"
 ```
 
 正文读完就能动手。文末有一个附录，收了三个容易踩的坑，卡住时再翻。
@@ -347,7 +347,7 @@ b.asSInt      // UInt → SInt（反方向）
 ### 生成的 Verilog
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab11.Step1"
+sbt "runMain lab11.Step1"
 ```
 
 ```verilog

@@ -69,8 +69,8 @@
 文件：`src\main\scala\lab06\Lab06.scala`，六个步骤，对象叫 `Step1` 到 `Step6`。
 
 ```bash
-cd /d "D:\Paper\Spada\Spada_hardware\Codex\Scala_study"
-D:\DevTools\sbt\sbt.cmd "runMain lab06.Step1"
+cd /d "."
+sbt "runMain lab06.Step1"
 ```
 
 ## 先看笨办法

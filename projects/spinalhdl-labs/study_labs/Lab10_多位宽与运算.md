@@ -23,7 +23,7 @@
 | `Step4` | 把上面三个的端口和赋值一起打印 |
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab10.Step1"
+sbt "runMain lab10.Step1"
 ```
 
 `Step4` 要等前三步跑完，它会读那三个 `.v` 文件。
@@ -192,7 +192,7 @@ endmodule
 **为什么要做这个**：加法 8 位、扩宽后 9 位、乘法 16 位——三个数字放在一起对比，规则才记得住。
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab10.Step4"
+sbt "runMain lab10.Step4"
 ```
 
 输出：

@@ -29,7 +29,7 @@
 
 ## 手打工作流与运行方式
 
-请在工程目录 `D:\Paper\Spada\Spada_hardware\2026_11_3_code` 下创建或补全以下 3 个真实生产级源文件（敲完后直接在 `Lab 06` 中接入 8 通道 `Mpe` 顶层）：
+请在工程目录 `.` 下创建或补全以下 3 个真实生产级源文件（敲完后直接在 `Lab 06` 中接入 8 通道 `Mpe` 顶层）：
 
 1. **16 路分组排序电路**：`src/main/scala/spada/mpe/BitonicNetwork.scala`（第 3 步敲入，124 行）
 2. **4 层 BF16 加法合并树**：`src/main/scala/spada/mpe/FlexibleReductionTree.scala`（第 4 步敲入，186 行，直接复用你在 `Lab 01` 写好的 `Bf16Add(latency = 3)`）
@@ -38,7 +38,7 @@
 全部敲完保存后，任选一种方式生成 Verilog 并运行 Verilator 硬件仿真：
 
 - **方式 A（推荐）**：在 VS Code 中打开 `SortReduceSim.scala`，点击 `object SortReduceSim extends App` 上方的 **`run`**（或在左侧运行面板选中 `SortReduceSim`）。
-- **方式 B（终端命令）**：在工程根目录 `D:\Paper\Spada\Spada_hardware\2026_11_3_code` 下执行：
+- **方式 B（终端命令）**：在工程根目录 `.` 下执行：
 
 ```powershell
 sbt "runMain spada.sim.SortReduceSim"

@@ -285,7 +285,7 @@ APE（Addition Processing Element）负责对最多 8 路来自缓存/部分和�
 
 ### 4.1 当前验证完备性客观评估
 
-1. **已达成的高置信度验证里程碑**：
+1. **已完成的验证项**：
    * **架构核心不变量 100% 落地验证**：从 `DualPeekFifo` 的 0/1/2 弹出、`PairSortArray` 跨通道借用、`PQueue + GroupThreshold` 的 Algorithm 2 严格小于门控汇聚、`BitonicNetwork + FlexibleReductionTree` 四档动态重构与组间防火墙，到 `Ape` 的全员到齐保序栅栏与 5 重排空判据，论文 SPADA §4.1–§4.2 中的全部核心微架构机制均已在周期精确的 Verilator RTL 级仿真中得到证实。
    * **数值与协议双达标**：BF16 乘加（FTZ + RNE）与软件黄金模型逐比特一致；所有 `Stream` 握手接口均在随机反压与极端停顿（如 25 拍起始停顿、慢 6 拍流、持续反压锁存）下验证了零数据丢失、零重复与零死锁。
    * **可综合 RTL 完整交付**：全部 10 份核心 Verilog 均无 `inout` 端口，组合模块默认赋值消除了隐式 Latch 风险，可直接作为后续顶层集成与逻辑综合的基线。

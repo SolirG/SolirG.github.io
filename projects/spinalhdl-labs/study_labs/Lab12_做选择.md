@@ -21,7 +21,7 @@
 | `Step4` | 注释状态，取消后能看到报错 |
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab12.Step1"
+sbt "runMain lab12.Step1"
 ```
 
 ## 第 1 步：二选一
@@ -194,7 +194,7 @@ endmodule
 **为什么要做这个**：`when` 生成的**不是** `assign`，而是 `always` 块；输出端口也从 `wire` 变成了 `reg`。这一步让你亲眼确认这两件事。
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab12.Step3"
+sbt "runMain lab12.Step3"
 ```
 
 输出：

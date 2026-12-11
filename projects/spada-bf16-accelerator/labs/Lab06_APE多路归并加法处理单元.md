@@ -32,7 +32,7 @@
 
 ## 手打工作流与运行方式
 
-请在工程目录 `D:\Paper\Spada\Spada_hardware\2026_11_3_code` 下补全以下 **4 个聚焦 APE 单个单元的源文件**：
+请在工程目录 `.` 下补全以下 **4 个聚焦 APE 单个单元的源文件**：
 
 1. **8 路二叉比较树**：`src/main/scala/spada/ape/ComparatorTree.scala`（第 3 步敲入，86 行）
 2. **4 状态 BF16 顺序累加器**：`src/main/scala/spada/ape/Accumulator.scala`（第 4 步敲入，140 行，直接复用你在 `Lab 01` 写好的 `Bf16Add(latency = 3)`）
@@ -42,7 +42,7 @@
 全部敲完保存后，任选一种方式生成 Verilog 并运行 Verilator 硬件仿真：
 
 - **方式 A（推荐）**：在 VS Code 中打开 `ApeSim.scala`，点击 `object ApeSim extends App` 上方的 **`run`**（或在左侧运行面板选中 `ApeSim`）。
-- **方式 B（终端命令）**：在工程根目录 `D:\Paper\Spada\Spada_hardware\2026_11_3_code` 下执行：
+- **方式 B（终端命令）**：在工程根目录 `.` 下执行：
 
 ```powershell
 sbt "runMain spada.sim.ApeSim"

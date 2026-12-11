@@ -57,13 +57,13 @@
 文件：`src\main\scala\lab08\Lab08.scala`。
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab08.Step1"
+sbt "runMain lab08.Step1"
 ```
 
 综合练习填完一个方法跑一个检查：
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab08.Check1"
+sbt "runMain lab08.Check1"
 ```
 
 ---

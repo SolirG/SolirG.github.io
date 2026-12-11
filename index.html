@@ -3,35 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Zhangdian (张典) · AI Chip &amp; Architecture Research Portfolio</title>
-  <meta name="description" content="张典 (Zhangdian / @SolirG) — 上海科技大学研一，聚焦 AI 芯片设计、稀疏矩阵加速器微架构、SpinalHDL/Chisel RTL 与 RISC-V 体系结构研究。" />
+  <title>张典 (Zhangdian) — 个人主页</title>
+  <meta name="description" content="张典（@SolirG），上海科技大学研一，研究方向为 AI 芯片设计与计算机体系结构。" />
   <style>
     :root {
-      --bg: #faf9f6;
-      --card: #ffffff;
-      --card-hover: #f4f1ea;
-      --ink: #1b1a18;
-      --sub: #4a4742;
-      --muted: #78736a;
-      --border: #e3dfd5;
-      --accent: #b4532a;
-      --accent-soft: rgba(180, 83, 42, 0.10);
-      --mono-bg: #f1eee7;
-      --shadow: 0 2px 10px rgba(27, 26, 24, 0.05);
+      --bg: #ffffff;
+      --surface: #f8f8f7;
+      --ink: #1f2328;
+      --sub: #4d5560;
+      --muted: #6e7781;
+      --line: #e5e7eb;
+      --link: #0969da;
     }
 
-    html[data-theme="dark"] {
-      --bg: #121316;
-      --card: #191b20;
-      --card-hover: #21242b;
-      --ink: #eceae4;
-      --sub: #c2beb5;
-      --muted: #8e8a80;
-      --border: #2c2f38;
-      --accent: #e07b52;
-      --accent-soft: rgba(224, 123, 82, 0.14);
-      --mono-bg: #22252d;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --ink: #e6edf3;
+        --sub: #b1bac4;
+        --muted: #8b949e;
+        --line: #30363d;
+        --link: #58a6ff;
+      }
     }
 
     * { box-sizing: border-box; }
@@ -40,564 +34,404 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 15px;
       line-height: 1.72;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    code, .mono {
+    code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em;
-      background: var(--mono-bg);
-      padding: 2px 6px;
+      font-size: 0.87em;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1px 5px;
       border-radius: 4px;
     }
 
-    .container {
-      max-width: 980px;
+    .wrap {
+      max-width: 860px;
       margin: 0 auto;
-      padding: 28px 22px 72px;
+      padding: 36px 22px 64px;
     }
 
-    /* Top Nav */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+    /* Header */
+    .header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
       margin-bottom: 28px;
-      flex-wrap: wrap;
     }
-    .brand {
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.2px;
-      color: var(--ink);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 14px;
-    }
-    .nav-links a { color: var(--sub); font-weight: 500; }
-    .nav-links a:hover { color: var(--accent); text-decoration: none; }
-    .theme-btn {
-      background: var(--card);
-      color: var(--sub);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Hero */
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 30px;
-    }
-    .hero-header {
+    .header-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: 27px;
-      line-height: 1.25;
-      letter-spacing: -0.2px;
-    }
-    .hero-sub {
-      color: var(--sub);
-      font-size: 15px;
-      margin: 0 0 14px;
-    }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12.5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 10px 18px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-      font-size: 14px;
-      color: var(--sub);
-    }
-
-    /* Section */
-    section { margin-top: 34px; }
-    .sec-title {
-      display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 18px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
-    .sec-title h2 {
+    h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
-    .sec-title span {
-      font-size: 13px;
+    .nav {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .nav a { color: var(--sub); }
+    .nav a:hover { color: var(--link); }
+    .intro {
+      margin: 12px 0 10px;
+      color: var(--sub);
+    }
+    .contact {
+      font-size: 14px;
       color: var(--muted);
     }
+    .contact span + span::before {
+      content: "·";
+      margin: 0 8px;
+    }
+
+    /* Sections */
+    section { margin-top: 32px; }
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    p { margin: 0 0 10px; color: var(--sub); }
 
     /* Projects */
-    .proj-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+    .proj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
-    .proj-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
+    .proj-item {
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--line);
     }
-    .proj-top {
+    .proj-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .proj-title {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: baseline;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
-    .proj-top h3 {
-      margin: 0;
-      font-size: 17px;
+    .proj-title strong {
+      font-size: 15.5px;
       color: var(--ink);
     }
-    .proj-tag {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--mono-bg);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-    .proj-card p {
-      margin: 6px 0 12px;
-      color: var(--sub);
-      font-size: 14.5px;
-    }
-    .proj-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
+    .proj-stack {
       font-size: 13px;
-      color: var(--sub);
-      margin-bottom: 12px;
+      color: var(--muted);
     }
     .proj-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      margin-top: 6px;
       font-size: 13.5px;
-      font-weight: 500;
-    }
-    .btn-link {
-      display: inline-block;
-      padding: 4px 11px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--ink);
-      background: var(--bg);
-      font-size: 13px;
-    }
-    .btn-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      text-decoration: none;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    /* Certs */
+    /* Honors */
+    .honor-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
     .cert-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
     }
     .cert-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
       overflow: hidden;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
     }
-    .cert-thumb-wrap {
-      background: var(--mono-bg);
-      height: 195px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .cert-thumb {
+      height: 175px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
       overflow: hidden;
       cursor: zoom-in;
-      border-bottom: 1px solid var(--border);
     }
-    .cert-thumb-wrap img {
+    .cert-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
-      transition: transform 0.25s ease;
+      display: block;
     }
-    .cert-thumb-wrap:hover img { transform: scale(1.03); }
-    .cert-body {
-      padding: 14px 16px;
-      flex: 1;
+    .cert-info {
+      padding: 12px 14px;
+      font-size: 13.5px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
+      flex: 1;
     }
-    .cert-date {
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .cert-body h3 {
-      margin: 0;
-      font-size: 15px;
+    .cert-info strong {
+      color: var(--ink);
       line-height: 1.4;
     }
-    .cert-desc {
-      margin: 0;
-      font-size: 13px;
+    .cert-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .cert-role {
+      font-size: 12.5px;
       color: var(--sub);
     }
-    .cert-id {
+    .cert-num {
       margin-top: auto;
-      padding-top: 8px;
-      font-size: 12.5px;
+      padding-top: 6px;
+      font-size: 12px;
       color: var(--muted);
     }
 
     /* Education */
-    .edu-list {
-      display: grid;
-      gap: 12px;
+    ul.edu {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--sub);
     }
-    .edu-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 15px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .edu-item strong { font-size: 15.5px; }
-    .edu-item span { font-size: 13.5px; color: var(--muted); }
+    ul.edu li { margin-bottom: 8px; }
 
     footer {
-      margin-top: 46px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
       font-size: 13px;
       color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
     }
 
-    /* Modal Lightbox */
+    /* Modal */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.75);
       z-index: 999;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
     .modal.open { display: flex; }
-    .modal-inner {
-      max-width: 920px;
+    .modal-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      max-width: 900px;
       max-height: 92vh;
-      background: var(--card);
-      border-radius: 10px;
-      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+      gap: 8px;
     }
-    .modal-head {
+    .modal-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
     }
     .modal-close {
-      border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
-      border-radius: 6px;
-      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 3px 9px;
       cursor: pointer;
     }
-    .modal-inner img {
+    .modal-box img {
       max-width: 100%;
       max-height: 78vh;
       object-fit: contain;
-      border-radius: 6px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav class="topbar">
-      <div class="brand">Zhangdian (张典) · @SolirG</div>
-      <div class="nav-links">
-        <a href="#research">研究方向</a>
-        <a href="#projects">技术项目</a>
-        <a href="#honors">竞赛与证书</a>
-        <a href="#education">教育背景</a>
-        <a href="https://github.com/SolirG" target="_blank" rel="noopener">GitHub</a>
-        <button class="theme-btn" id="themeToggle" type="button">深色 / 浅色</button>
+  <div class="wrap">
+    <header class="header">
+      <div class="header-top">
+        <h1>张典 <span style="font-weight:400;color:var(--muted);font-size:20px;">Zhangdian</span></h1>
+        <nav class="nav">
+          <a href="#projects">项目与笔记</a>
+          <a href="#honors">竞赛与证书</a>
+          <a href="#education">教育经历</a>
+          <a href="https://github.com/SolirG" target="_blank" rel="noopener">GitHub</a>
+        </nav>
       </div>
-    </nav>
-
-    <header class="hero">
-      <div class="hero-header">
-        <div>
-          <h1>张典 · Zhangdian</h1>
-          <p class="hero-sub">上海科技大学 2026 级研究生一年级在读 · AI 芯片设计与计算机体系结构研究者</p>
-        </div>
-      </div>
-      <div class="badge-row">
-        <span class="badge">AI Chip Design · AI 芯片设计</span>
-        <span class="badge">Sparse Accelerator · 稀疏加速器</span>
-        <span class="badge">SpinalHDL / Chisel RTL</span>
-        <span class="badge">FPGA Prototyping · Verilator / DC PPA</span>
-      </div>
-      <div class="meta-grid">
-        <div><strong>当前院校：</strong>上海科技大学 (ShanghaiTech University) 研一</div>
-        <div><strong>本科院校：</strong>上海大学 (Shanghai University) · 2026 届</div>
-        <div><strong>官方邮箱：</strong><a href="mailto:zhangdian2026@shanghaitech.edu.cn">zhangdian2026@shanghaitech.edu.cn</a></div>
-        <div><strong>GitHub 主页：</strong><a href="https://github.com/SolirG" target="_blank" rel="noopener">github.com/SolirG</a></div>
+      <p class="intro">
+        上海科技大学硕士一年级在读，本科毕业于上海大学。研究方向为 AI 芯片设计与计算机体系结构，目前主要在做稀疏矩阵乘法加速器（Spada）的 RTL 实现、Verilator 仿真及综合分析，平时也用 SpinalHDL 和 Chisel 写硬件生成器与 RISC-V 原型。
+      </p>
+      <div class="contact">
+        <span>邮箱：<a href="mailto:zhangdian2026@shanghaitech.edu.cn">zhangdian2026@shanghaitech.edu.cn</a></span>
+        <span>GitHub：<a href="https://github.com/SolirG" target="_blank" rel="noopener">@SolirG</a></span>
       </div>
     </header>
 
-    <section id="research">
-      <div class="sec-title">
-        <h2>Research Interests · 研究方向与核心工作</h2>
-        <span>AI Chip &amp; Architecture</span>
-      </div>
-      <p style="margin:0;color:var(--sub);">
-        研究聚焦于 <strong>AI 芯片微架构设计</strong> 与 <strong>敏捷硬件生成方法学</strong>：围绕稀疏矩阵乘法加速器（如 ASPLOS '23 <em>Spada</em> 自适应数据流架构）开展 SpinalHDL RTL 建模、低精度（BF16）算术通路重构、Verilator 周期精确验证与 45nm Synopsys Design Compiler 综合 PPA 分析；同时具备 RISC-V SoC（Rocket-Chip）架构解析、FPGA 综合与上板调试及完整测试激励编写经验。
-      </p>
-    </section>
-
     <section id="projects">
-      <div class="sec-title">
-        <h2>Selected Projects · 代表性工程与研究项目</h2>
-        <span>Open Hardware &amp; Notes</span>
-      </div>
-
-      <div class="proj-grid">
-        <article class="proj-card">
-          <div class="proj-top">
-            <h3>1. SPADA BF16 稀疏矩阵乘法加速器 RTL 实现与 45nm PPA 评估</h3>
-            <span class="proj-tag">SpinalHDL · Verilator · Synopsys DC 45nm</span>
+      <h2>项目与笔记</h2>
+      <div class="proj-list">
+        <div class="proj-item">
+          <div class="proj-title">
+            <strong>SPADA BF16 稀疏矩阵加速器 RTL 与 45nm 综合评估</strong>
+            <span class="proj-stack">SpinalHDL / Verilator / Synopsys DC (FreePDK45)</span>
           </div>
           <p>
-            基于自适应数据流稀疏加速器论文 <em>Spada</em>（ASPLOS '23），使用 SpinalHDL 从零重构核心乘法处理单元（<strong>MPE</strong>：<code>BFetcher</code>、<code>PairSortArray</code>、<code>MultiplyLane</code>、<code>PQueue</code>、<code>GroupThreshold</code>、<code>BitonicNetwork</code>、<code>FlexibleReductionTree</code>）与归并处理单元（<strong>APE</strong>：<code>ComparatorTree</code>、<code>Accumulator</code>），采用 BF16 替代 FP64 通路并完成仿真与 ASIC 综合签核对比。
+            参照 ASPLOS '23 论文 <em>Spada</em>，用 SpinalHDL 重写核心单元 MPE（<code>BFetcher</code>、<code>PairSortArray</code>、<code>MultiplyLane</code>、<code>PQueue</code>、<code>GroupThreshold</code>、<code>BitonicNetwork</code>、<code>FlexibleReductionTree</code>）和 APE（<code>ComparatorTree</code>、<code>Accumulator</code>），将原论文的 FP64 算术通路改为 BF16。完成了 5 套 Verilator 测试台（共 2,200 余次比对无误），并导出 13 份 Verilog 在 OSU 45nm 库下完成 500 MHz / 1000 MHz 综合对比，定位了 <code>BitonicNetwork</code> 纯组合链路与 <code>FlexibleReductionTree</code> 旁路寄存器的时序和面积开销。
           </p>
-          <div class="proj-metrics">
-            <span>• <code>5/5</code> Verilator 测试台全通过（&gt;2,200 次比对零错误）</span>
-            <span>• <code>13</code> 份可综合 Verilog RTL</span>
-            <span>• 45nm 折算 28nm 单 MPE 面积缩小 <code>5.9%</code>，单 APE 面积缩小 <code>48.1%</code></span>
-          </div>
           <div class="proj-links">
-            <a class="btn-link" href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator" target="_blank" rel="noopener">浏览源码与 Verilog</a>
-            <a class="btn-link" href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/spada-bf16-accelerator/reports/SPADA_MPE_APE_Verilator%E4%BB%BF%E7%9C%9F%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">Verilator 仿真报告</a>
-            <a class="btn-link" href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/spada-bf16-accelerator/reports/SPADA_MPE_APE_45nm_DC%E7%BB%BC%E5%90%88%E4%B8%8E%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">45nm DC PPA 对比报告</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-bf16-accelerator" target="_blank" rel="noopener">源码与 Verilog</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/spada-bf16-accelerator/reports/SPADA_MPE_APE_Verilator%E4%BB%BF%E7%9C%9F%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">仿真测试报告</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/spada-bf16-accelerator/reports/SPADA_MPE_APE_45nm_DC%E7%BB%BC%E5%90%88%E4%B8%8E%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">45nm 综合对比报告</a>
           </div>
-        </article>
+        </div>
 
-        <article class="proj-card">
-          <div class="proj-top">
-            <h3>2. SPADA FP64 全顶层 RTL 探索与论文全文精读注释</h3>
-            <span class="proj-tag">SpinalHDL Top · Architecture Study</span>
+        <div class="proj-item">
+          <div class="proj-title">
+            <strong>SPADA FP64 顶层框架探索与论文精读笔记</strong>
+            <span class="proj-stack">SpinalHDL / Architecture Notes</span>
           </div>
           <p>
-            探索 <code>SpadaTop</code>、<code>GlobalCache</code>、<code>SwizzleCrossbar</code>、<code>TaggedPortMux</code>、<code>TaskManager</code> 与 <code>CsrFinalizer</code> 全系统互联与调度结构，并整理完成了 <em>Spada</em>（ASPLOS '23）近四千行全文中文精读译注与架构图解。
+            围绕 <code>SpadaTop</code>、<code>GlobalCache</code>、<code>SwizzleCrossbar</code>、<code>TaskManager</code> 与 <code>CsrFinalizer</code> 搭建了全系统顶层互联与调度框架，并附一份完整的 <em>Spada</em>（ASPLOS '23）中文逐段精读与术语注释笔记。
           </p>
           <div class="proj-links">
-            <a class="btn-link" href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference-and-notes" target="_blank" rel="noopener">查看顶层 RTL</a>
-            <a class="btn-link" href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/spada-fp64-reference-and-notes/notes/Spada_%E5%85%A8%E6%96%87%E7%B2%BE%E8%AF%BB_%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91%E4%B8%8E%E6%B3%A8%E9%87%8A.md" target="_blank" rel="noopener">Spada 全文精读注释</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spada-fp64-reference-and-notes" target="_blank" rel="noopener">顶层代码与算例</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/spada-fp64-reference-and-notes/notes/Spada_%E5%85%A8%E6%96%87%E7%B2%BE%E8%AF%BB_%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91%E4%B8%8E%E6%B3%A8%E9%87%8A.md" target="_blank" rel="noopener">论文精读笔记</a>
           </div>
-        </article>
+        </div>
 
-        <article class="proj-card">
-          <div class="proj-top">
-            <h3>3. RISC-V Rocket-Chip 源码解析与交互式矢量架构图解</h3>
-            <span class="proj-tag">Chisel · Diplomacy · ZC702 FPGA</span>
+        <div class="proj-item">
+          <div class="proj-title">
+            <strong>RISC-V Rocket-Chip 源码梳理与架构图解</strong>
+            <span class="proj-stack">Chisel / Diplomacy / ZC702 FPGA</span>
           </div>
           <p>
-            面向 ZC702 FPGA 移植与 SoC 生成器定制，逐目录剖析 <code>chipsalliance/rocket-chip</code>（<code>RocketTile</code>、<code>Frontend</code>、<code>RocketCore</code>、Diplomacy 协商与仿真桥），并构建可交互缩放的矢量架构图解网页。
+            基于 <code>chipsalliance/rocket-chip</code> 源码整理的目录结构、<code>RocketTile</code>/<code>Frontend</code>/<code>RocketCore</code> 流水线连接及 Diplomacy 协商流程笔记，带一份可缩放查看信号细节的矢量架构图解页面。
           </p>
           <div class="proj-links">
-            <a class="btn-link" href="./projects/rocket-chip-zc702-notes/arch-guide/rocket_arch_guide.html" target="_blank" rel="noopener">在线阅读架构图解网页</a>
-            <a class="btn-link" href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/rocket-chip-zc702-notes/rocket-chip-repo-notes.md" target="_blank" rel="noopener">源码结构笔记</a>
+            <a href="./projects/rocket-chip-zc702-notes/arch-guide/rocket_arch_guide.html" target="_blank" rel="noopener">查看架构图解网页</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/blob/main/projects/rocket-chip-zc702-notes/rocket-chip-repo-notes.md" target="_blank" rel="noopener">源码结构笔记</a>
           </div>
-        </article>
+        </div>
 
-        <article class="proj-card">
-          <div class="proj-top">
-            <h3>4. SpinalHDL 硬件设计与仿真实验集合</h3>
-            <span class="proj-tag">SpinalHDL · Scala · Lab00–Lab16</span>
+        <div class="proj-item">
+          <div class="proj-title">
+            <strong>SpinalHDL 语法与流水线基础实验</strong>
+            <span class="proj-stack">SpinalHDL / Scala</span>
           </div>
           <p>
-            系统整理 SpinalHDL 数字电路建模与仿真验证实验（位宽安全、有符号数比较、状态机、<code>Stream</code> 握手与弹性流水线设计讲义）。
+            学习 SpinalHDL 期间整理的仿真小实验和入门讲义（Lab00–Lab16），包括位宽转换、有符号数比较、状态机和 <code>Stream</code> 反压握手等。
           </p>
           <div class="proj-links">
-            <a class="btn-link" href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spinalhdl-labs" target="_blank" rel="noopener">查看实验代码与讲义</a>
+            <a href="https://github.com/SolirG/SolirG.github.io/tree/main/projects/spinalhdl-labs" target="_blank" rel="noopener">代码与笔记目录</a>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
     <section id="honors">
-      <div class="sec-title">
-        <h2>Competitions &amp; Honors · 竞赛获奖与荣誉证书</h2>
-        <span>点击图片可放大核验官方编号</span>
-      </div>
+      <h2>竞赛与荣誉</h2>
+      <p class="honor-note">点击证书图片可放大查看编号；为保护隐私，照片中的队友、指导老师姓名及二维码已作模糊处理。</p>
       <div class="cert-grid">
         <div class="cert-card">
-          <div class="cert-thumb-wrap" data-title="第七届全国大学生嵌入式芯片与系统设计竞赛 · 全国决赛二等奖" data-src="./assets/certs/cert-embedded-2024-national-2nd.jpg">
-            <img src="./assets/certs/cert-embedded-2024-national-2nd.jpg" alt="第七届全国大学生嵌入式芯片与系统设计竞赛全国二等奖证书" loading="lazy" />
+          <div class="cert-thumb" data-title="第七届全国大学生嵌入式芯片与系统设计竞赛 全国二等奖" data-src="./assets/certs/cert-embedded-2024-national-2nd.jpg">
+            <img src="./assets/certs/cert-embedded-2024-national-2nd.jpg" alt="嵌入式芯片与系统设计竞赛全国二等奖证书" loading="lazy" />
           </div>
-          <div class="cert-body">
-            <div class="cert-date">2024.12 · 中国电子教育学会</div>
-            <h3>第七届全国大学生嵌入式芯片与系统设计竞赛（FPGA 创新设计赛道）全国二等奖</h3>
-            <p class="cert-desc">作品：多功能果蔬分拣机器人。本人负责 RTL 模块编写、FPGA 综合与上板调试、测试激励与仿真验证。</p>
-            <div class="cert-id">证书编号：<code>SOC-03012431339</code></div>
-          </div>
-        </div>
-
-        <div class="cert-card">
-          <div class="cert-thumb-wrap" data-title="第八届全国大学生集成电路创新创业大赛 · 华东赛区二等奖" data-src="./assets/certs/cert-cicc-2024-robei-2nd.jpg">
-            <img src="./assets/certs/cert-cicc-2024-robei-2nd.jpg" alt="第八届全国大学生集成电路创新创业大赛华东赛区二等奖证书" loading="lazy" />
-          </div>
-          <div class="cert-body">
-            <div class="cert-date">2024.07 · 工业和信息化部人才交流中心</div>
-            <h3>第八届全国大学生集成电路创新创业大赛（Robei 杯）华东赛区二等奖</h3>
-            <p class="cert-desc">题目：基于 Robei EDA 工具的智能硬件设计。本人负责 RTL 模块编写、FPGA 综合与上板调试及仿真验证。</p>
-            <div class="cert-id">证书编号：<code>HJCICC202407001240</code></div>
+          <div class="cert-info">
+            <strong>第七届全国大学生嵌入式芯片与系统设计竞赛（FPGA 赛道）全国二等奖</strong>
+            <div class="cert-meta">2024.12 · 中国电子教育学会</div>
+            <div class="cert-role">负责 RTL 模块编写、FPGA 综合与上板调试、测试激励与仿真验证。</div>
+            <div class="cert-num">证书编号：<code>SOC-03012431339</code></div>
           </div>
         </div>
 
         <div class="cert-card">
-          <div class="cert-thumb-wrap" data-title="第九届全国大学生集成电路创新创业大赛 · 华东分赛区三等奖" data-src="./assets/certs/cert-cicc-2025-riscv-3rd.jpg">
-            <img src="./assets/certs/cert-cicc-2025-riscv-3rd.jpg" alt="第九届全国大学生集成电路创新创业大赛华东分赛区三等奖证书" loading="lazy" />
+          <div class="cert-thumb" data-title="第八届全国大学生集成电路创新创业大赛 华东赛区二等奖" data-src="./assets/certs/cert-cicc-2024-robei-2nd.jpg">
+            <img src="./assets/certs/cert-cicc-2024-robei-2nd.jpg" alt="集成电路创新创业大赛华东赛区二等奖证书" loading="lazy" />
           </div>
-          <div class="cert-body">
-            <div class="cert-date">2025.07 · 工业和信息化部人才交流中心</div>
-            <h3>第九届全国大学生集成电路创新创业大赛（竞业达杯）华东分赛区三等奖</h3>
-            <p class="cert-desc">题目：基于 RISC-V 指令集的 CPU 设计。本人负责 CPU RTL 模块编写、FPGA 综合调试与测试激励仿真验证。</p>
-            <div class="cert-id">证书编号：<code>IITCHJCICC25001762</code></div>
+          <div class="cert-info">
+            <strong>第八届全国大学生集成电路创新创业大赛（Robei 杯）华东赛区二等奖</strong>
+            <div class="cert-meta">2024.07 · 工信部人才交流中心</div>
+            <div class="cert-role">负责智能硬件 RTL 模块编写、FPGA 综合与上板调试、仿真验证。</div>
+            <div class="cert-num">证书编号：<code>HJCICC202407001240</code></div>
           </div>
         </div>
 
         <div class="cert-card">
-          <div class="cert-thumb-wrap" data-title="2026 届上海市普通高等学校优秀毕业生证书" data-src="./assets/certs/cert-shanghai-outstanding-grad-2026.jpg">
+          <div class="cert-thumb" data-title="第九届全国大学生集成电路创新创业大赛 华东分赛区三等奖" data-src="./assets/certs/cert-cicc-2025-riscv-3rd.jpg">
+            <img src="./assets/certs/cert-cicc-2025-riscv-3rd.jpg" alt="集成电路创新创业大赛华东分赛区三等奖证书" loading="lazy" />
+          </div>
+          <div class="cert-info">
+            <strong>第九届全国大学生集成电路创新创业大赛（竞业达杯）华东分赛区三等奖</strong>
+            <div class="cert-meta">2025.07 · 工信部人才交流中心</div>
+            <div class="cert-role">基于 RISC-V 的 CPU 设计，负责 RTL 编写、FPGA 调试与仿真验证。</div>
+            <div class="cert-num">证书编号：<code>IITCHJCICC25001762</code></div>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-thumb" data-title="2026 届上海市普通高等学校优秀毕业生" data-src="./assets/certs/cert-shanghai-outstanding-grad-2026.jpg">
             <img src="./assets/certs/cert-shanghai-outstanding-grad-2026.jpg" alt="上海市优秀毕业生证书" loading="lazy" />
           </div>
-          <div class="cert-body">
-            <div class="cert-date">2026.05 · 上海市教育委员会</div>
-            <h3>2026 届上海市普通高等学校优秀毕业生</h3>
-            <p class="cert-desc">授予张典同学 2026 届上海市普通高等学校优秀毕业生称号。</p>
-            <div class="cert-id">证书编号：<code>NO.2026102802176</code></div>
+          <div class="cert-info">
+            <strong>2026 届上海市普通高等学校优秀毕业生</strong>
+            <div class="cert-meta">2026.05 · 上海市教育委员会</div>
+            <div class="cert-num">证书编号：<code>NO.2026102802176</code></div>
           </div>
         </div>
 
         <div class="cert-card">
-          <div class="cert-thumb-wrap" data-title="2024–2025 学年上海市奖学金证书" data-src="./assets/certs/cert-shanghai-scholarship-2025.jpg">
-            <img src="./assets/certs/cert-shanghai-scholarship-2025.jpg" alt="2025 上海市奖学金证书" loading="lazy" />
+          <div class="cert-thumb" data-title="2024–2025 学年上海市奖学金" data-src="./assets/certs/cert-shanghai-scholarship-2025.jpg">
+            <img src="./assets/certs/cert-shanghai-scholarship-2025.jpg" alt="上海市奖学金证书" loading="lazy" />
           </div>
-          <div class="cert-body">
-            <div class="cert-date">2025.12 · 上海市教育委员会</div>
-            <h3>2024–2025 学年上海市奖学金</h3>
-            <p class="cert-desc">荣获 2024–2025 学年上海市奖学金（上海市普通本科高校高水平荣誉奖学金）。</p>
-            <div class="cert-id">证书编号：<code>SJ2025102800059</code></div>
+          <div class="cert-info">
+            <strong>2024–2025 学年上海市奖学金</strong>
+            <div class="cert-meta">2025.12 · 上海市教育委员会</div>
+            <div class="cert-num">证书编号：<code>SJ2025102800059</code></div>
           </div>
         </div>
       </div>
     </section>
 
     <section id="education">
-      <div class="sec-title">
-        <h2>Education · 教育背景</h2>
-        <span>Academic Background</span>
-      </div>
-      <div class="edu-list">
-        <div class="edu-item">
-          <div>
-            <strong>上海科技大学 (ShanghaiTech University)</strong>
-            <div style="font-size:13.5px;color:var(--sub);">研究生一年级在读 · AI 芯片设计与计算机体系结构方向</div>
-          </div>
-          <span>2026.09 – Present</span>
-        </div>
-        <div class="edu-item">
-          <div>
-            <strong>上海大学 (Shanghai University)</strong>
-            <div style="font-size:13.5px;color:var(--sub);">微电子相关专业本科毕业 · 上海市优秀毕业生 / 上海市奖学金</div>
-          </div>
-          <span>2022.09 – 2026.06</span>
-        </div>
-      </div>
+      <h2>教育经历</h2>
+      <ul class="edu">
+        <li><strong>2026.09 – 至今</strong>：上海科技大学（ShanghaiTech University），硕士研究生在读，AI 芯片与体系结构方向</li>
+        <li><strong>2022.09 – 2026.06</strong>：上海大学（Shanghai University），微电子科学与工程专业本科毕业</li>
+      </ul>
     </section>
 
     <footer>
-      <div>© 2026 Zhangdian (张典) · GitHub <code>@SolirG</code></div>
-      <div>隐私说明：展示证书已对第三方队友、指导教师姓名及二维码脱敏，保留获奖人姓名与官方编号供核验。</div>
+      张典 (Zhangdian) · <a href="https://github.com/SolirG" target="_blank" rel="noopener">github.com/SolirG</a>
     </footer>
   </div>
 
-  <!-- Lightbox Modal -->
   <div class="modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-inner">
-      <div class="modal-head">
+    <div class="modal-box">
+      <div class="modal-bar">
         <span id="modalTitle">证书预览</span>
-        <button class="modal-close" id="modalClose" type="button">关闭 (ESC)</button>
+        <button class="modal-close" id="modalClose" type="button">关闭</button>
       </div>
       <img id="modalImg" src="" alt="证书放大预览" />
     </div>
@@ -605,21 +439,10 @@
 
   <script>
     (function () {
-      var root = document.documentElement;
-      var saved = localStorage.getItem("solirg-theme");
-      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-        root.setAttribute("data-theme", "dark");
-      }
-      document.getElementById("themeToggle").addEventListener("click", function () {
-        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        localStorage.setItem("solirg-theme", next);
-      });
-
       var modal = document.getElementById("certModal");
       var modalImg = document.getElementById("modalImg");
       var modalTitle = document.getElementById("modalTitle");
-      document.querySelectorAll(".cert-thumb-wrap").forEach(function (el) {
+      document.querySelectorAll(".cert-thumb").forEach(function (el) {
         el.addEventListener("click", function () {
           modalImg.src = el.getAttribute("data-src");
           modalTitle.textContent = el.getAttribute("data-title");

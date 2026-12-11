@@ -96,7 +96,7 @@ source ──▶ Connector ──▶ SlowConsumer ──▶ sink
 | `Step7` | 两个 8 位拼成 16 位 | 否 |
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab16.Step1"
+sbt "runMain lab16.Step1"
 ```
 
 ## 第 1 步：Stream 是三根线
@@ -336,7 +336,7 @@ assign i_ready   = accept;
 工程的 `build.sbt` 已注入 Verilator / GCC / Make 环境，直接运行即可：
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab16.Step3"
+sbt "runMain lab16.Step3"
 ```
 
 如果 CodeLens 的 `run` 仍报 `CreateProcess error=2`，它走的是 Bloop；改用上面的命令或 VS Code Task。

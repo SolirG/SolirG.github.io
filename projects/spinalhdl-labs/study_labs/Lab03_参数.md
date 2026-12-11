@@ -21,8 +21,8 @@
 文件：`src\main\scala\lab03\Lab03.scala`，五个步骤，对象叫 `Step1` 到 `Step5`。
 
 ```bash
-cd /d "D:\Paper\Spada\Spada_hardware\Codex\Scala_study"
-D:\DevTools\sbt\sbt.cmd "runMain lab03.Step1"
+cd /d "."
+sbt "runMain lab03.Step1"
 ```
 
 ## 第一步：带默认值的 Config

@@ -41,7 +41,7 @@
 全部敲完保存后，任选一种方式启动 Verilog 生成与 Verilator 硬件仿真：
 
 - **方式 A（推荐）**：在 VS Code 中打开 `BFetcherSim.scala`，点击第 11 行 `object BFetcherSim extends App` 上方的 **`run`**。
-- **方式 B（终端命令）**：在工程根目录 `D:\Paper\Spada\Spada_hardware\2026_11_3_code` 下执行：
+- **方式 B（终端命令）**：在工程根目录 `.` 下执行：
 
 ```powershell
 sbt "runMain spada.sim.BFetcherSim"

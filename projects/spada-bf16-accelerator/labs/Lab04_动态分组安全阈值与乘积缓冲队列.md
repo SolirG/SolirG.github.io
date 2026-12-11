@@ -30,7 +30,7 @@
 
 ## 手打工作流与运行方式
 
-请在工程根目录 `D:\Paper\Spada\Spada_hardware\2026_11_3_code` 下新建以下 3 个源文件（敲完后直接作为整芯真实组件接入后续 `Lab 05` 与 `Lab 06`）：
+请在工程根目录 `.` 下新建以下 3 个源文件（敲完后直接作为整芯真实组件接入后续 `Lab 05` 与 `Lab 06`）：
 
 1. **动态分组安全阈值计算器**：`src/main/scala/spada/mpe/GroupThreshold.scala`（第 3 步敲入）
 2. **环形读写指针乘积缓冲队列**：`src/main/scala/spada/mpe/PQueue.scala`（第 4.3 节敲入）
@@ -39,7 +39,7 @@
 全部敲完保存后，任选一种方式生成 Verilog 并运行 Verilator 硬件仿真：
 
 - **方式 A（推荐）**：在 VS Code 中打开 `PQueueThresholdSim.scala`，点击 `object PQueueThresholdSim extends App` 上方的 **`run`**（或在左侧运行面板选中 `PQueueThresholdSim`）。
-- **方式 B（终端命令）**：在工程根目录 `D:\Paper\Spada\Spada_hardware\2026_11_3_code` 下执行：
+- **方式 B（终端命令）**：在工程根目录 `.` 下执行：
 
 ```powershell
 sbt "runMain spada.sim.PQueueThresholdSim"

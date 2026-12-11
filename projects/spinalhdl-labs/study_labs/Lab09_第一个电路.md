@@ -22,7 +22,7 @@
 | `Step3` | 一个输入驱动两个输出 |
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab09.Step1"
+sbt "runMain lab09.Step1"
 ```
 
 ## 第 1 步：一个类就是一个模块
@@ -325,7 +325,7 @@ y = a       // 编译不过：y 是 val，不能重新赋值
 **为什么要做这个**：生成出来不看，等于没学。得知道 `in` / `out` / `:=` 各自变成了哪一行 Verilog，以后出了错才有得查。
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab09.Step1"
+sbt "runMain lab09.Step1"
 ```
 
 输出：

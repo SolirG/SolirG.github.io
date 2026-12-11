@@ -31,7 +31,7 @@
 | `Step6` | 等待应答、超时、错误保持      | 否     |
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab15.Step1"
+sbt "runMain lab15.Step1"
 ```
 
 ## 第 1 步：把「第几步」存进寄存器
@@ -137,7 +137,7 @@ is(1) {
 **为什么要做这个**：你只写了一个 `switch`，但硬件上被拆成了 **3 个 `always`**——两个组合逻辑（`busy`、`done`）加一个时序逻辑（`state`）。弄清这个拆分规则，以后读别人写的状态机才不会懵。
 
 ```
-D:\DevTools\sbt\sbt.cmd "runMain lab15.Step2"
+sbt "runMain lab15.Step2"
 ```
 
 统计结果：
@@ -265,7 +265,7 @@ output reg  done,
 工程的 `build.sbt` 已注入 Verilator / GCC / Make 环境，直接运行即可：
 
 ```text
-D:\DevTools\sbt\sbt.cmd "runMain lab15.Step3"
+sbt "runMain lab15.Step3"
 ```
 
 如果 CodeLens 的 `run` 仍报 `CreateProcess error=2`，它走的是 Bloop；改用上面的命令或 VS Code Task `SPADA: Lab15 Step3 仿真`。
